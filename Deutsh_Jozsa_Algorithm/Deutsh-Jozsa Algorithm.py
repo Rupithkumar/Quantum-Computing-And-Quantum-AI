@@ -1,9 +1,10 @@
 import numpy as np
-from qiskit import *
-import matplotlib.pyplot as plt
+from qiskit import QuantumCircuit
 
 # Creating a quantum circuit based on the conditions
 def dj_oracle(case, n):
+    if case not in {"constant", "balanced"} or n < 1:
+        raise ValueError("Supply a constant or balanced oracle with at least one input qubit")
     oracle_qc = QuantumCircuit(n + 1)
     if case == 'balanced':
         for qubit in range(n):
@@ -36,9 +37,14 @@ def dj_algorithm(n, case='random'):
     dj_circuit.measure(range(n), range(n))
     return dj_circuit
 
-n = 4
-dj_circuit = dj_algorithm(n)
-dj_circuit.draw('mpl', filename='Deutsch-Jozsa_Algorithm.png')
+if __name__ == "__main__":
+    import argparse
 
-
-
+    parser = argparse.ArgumentParser(description="Draw a Deutsch–Jozsa circuit")
+    parser.add_argument("--case", choices=("constant", "balanced", "random"), default="random")
+    parser.add_argument("--qubits", type=int, default=4)
+    parser.add_argument("--output", default="Deutsch-Jozsa_Algorithm.png")
+    args = parser.parse_args()
+    if args.qubits < 1:
+        parser.error("--qubits must be positive")
+    dj_algorithm(args.qubits, args.case).draw("mpl", filename=args.output)

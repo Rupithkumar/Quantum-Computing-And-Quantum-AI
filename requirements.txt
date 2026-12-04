@@ -1,0 +1,4 @@
+qiskit==2.6.3
+matplotlib==3.10.8
+pylatexenc==2.11
+numpy==2.3.5
